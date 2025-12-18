@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:DriveLedger.ViewModels"
+    x:Class="DriveLedger.Views.DailySettlementPage"
+    Title="Daily Settlement">
+
+    <ContentPage.BindingContext>
+        <vm:DailySettlementViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <!-- Date -->
+            <Label Text="Date" FontSize="16" />
+            <DatePicker Date="{Binding SettlementDate}" />
+
+            <!-- PLATFORM INCOME -->
+            <Label Text="Platform Income" FontSize="18" FontAttributes="Bold" />
+
+            <CollectionView ItemsSource="{Binding PlatformIncomes}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*,*,Auto" RowDefinitions="Auto">
+                            <Entry Placeholder="Platform"
+                                   Text="{Binding PlatformName}" />
+
+                            <Entry Placeholder="Operator Bill"
+                                   Grid.Column="1"
+                                   Keyboard="Numeric"
+                                   Text="{Binding OperatorBill}" />
+
+                            <Entry Placeholder="Cash"
+                                   Grid.Column="2"
+                                   Keyboard="Numeric"
+                                   Text="{Binding CashCollected}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="+ Add Platform"
+                    Command="{Binding AddPlatformCommand}" />
+
+            <!-- CNG -->
+            <Label Text="CNG Amount" />
+            <Entry Keyboard="Numeric"
+                   Text="{Binding CngAmount}" />
+
+            <!-- Toll -->
+            <Label Text="Toll / Parking (Owner)" />
+            <Entry Keyboard="Numeric"
+                   Text="{Binding TollParkingAmount}" />
+
+            <!-- OTHER EXPENSE -->
+            <Label Text="Other Expenses" FontAttributes="Bold" />
+
+            <CollectionView ItemsSource="{Binding OtherExpenses}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Entry Placeholder="Expense Name"
+                                   Text="{Binding ExpenseName}" />
+                            <Entry Placeholder="Amount"
+                                   Grid.Column="1"
+                                   Keyboard="Numeric"
+                                   Text="{Binding Amount}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="+ Add Expense"
+                    Command="{Binding AddExpenseCommand}" />
+
+            <!-- SUMMARY -->
+            <Label Text="Summary" FontSize="18" FontAttributes="Bold" />
+
+            <Label Text="{Binding Result.TotalIncome, StringFormat='Total Income: ₹{0}'}" />
+            <Label Text="{Binding Result.TotalCashCollected, StringFormat='Cash Collected: ₹{0}'}" />
+            <Label Text="{Binding Result.NetDriverPayable, StringFormat='Net Driver Payable: ₹{0}'}"
+                   TextColor="Green" />
+
+            <Button Text="Recalculate"
+                    Command="{Binding CalculateCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
